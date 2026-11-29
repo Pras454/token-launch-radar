@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Pre-token protocols ranked by implied launch value, priced from live-token comps in the same snapshot.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="modelbar">
+  <div class="formula">
+    <strong>Model <span id="modelVersion"></span>:</strong>
+    implied value = TVL x category multiple (median market-cap/TVL of live-token peers)
+    x growth adjustment (7-day TVL change) x age adjustment (time running with no token recorded)
+    x chain-breadth adjustment. Protocols whose token already trades are pricing evidence only, never ranked.
+  </div>
+</section>
+
+<section class="controls">
+  <label>Search <input id="q" type="search" placeholder="name or slug"></label>
+  <label>Category <select id="cat"></select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label>Sort
+    <select id="sort">
+      <option value="rank">Rank (implied value)</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Age, oldest first</option>
+    </select>
+  </label>
+  <label class="check"><input id="wlOnly" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <section class="board">
+    <div class="thead"><span>#</span><span>Protocol</span><span>TVL</span><span>7d</span><span>Implied value</span><span></span></div>
+    <div id="rows"></div>
+    <button id="more" type="button">Show more</button>
+  </section>
+  <aside class="detail" id="detail"></aside>
+</main>
+
+<section class="panels">
+  <div class="panel">
+    <h2>Category multiples from live comps</h2>
+    <p class="hint">Median market-cap / TVL among protocols whose token already trades. Categories with fewer than three comps use the global median.</p>
+    <div id="multiples"></div>
+  </div>
+  <div class="panel">
+    <h2>Live-token reference</h2>
+    <p class="hint">The market's own values for protocols that already issued a token. Shown for pricing context, kept off the ranked board.</p>
+    <div id="live"></div>
+  </div>
+</section>
+
+<footer>
+  <p id="foot"></p>
+  <p>A protocol on this board <em>records</em> no token in the snapshot; that is not proof none exists. Implied value is this model's estimate, not a prediction that a token will launch. Farm plans are activity ideas, not financial advice.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
