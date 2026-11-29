@@ -206,7 +206,7 @@ function score(p: SnapshotProtocol, snapshot: Snapshot, multiples: { global: num
   const multiple = cat?.multiple ?? multiples.global;
   const comps = cat?.comps ?? 0;
   const growthMult = p.change_7d === null ? 1 : 1 + (clamp(p.change_7d, -50, 100) / 100) * 0.35;
-  const ageMult = age === null ? 0.97 : 0.85 + 0.3 * (Math.min(age, 1460) / 1460);
+  const ageMult = age === null ? 0.97 : 0.85 + 0.3 * (clamp(age, 0, 1460) / 1460);
   const breadthMult = 1 + Math.min(Math.max(p.chains.length - 1, 0), 4) * 0.02;
   const implied = Math.max(1, Math.round(p.tvl_usd * multiple * growthMult * ageMult * breadthMult));
   const missing = (p.change_7d === null ? 1 : 0) + (p.listed_at === null ? 1 : 0) + (comps === 0 ? 1 : 0);
